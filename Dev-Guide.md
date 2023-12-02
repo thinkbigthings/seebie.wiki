@@ -1,0 +1,1 @@
+Notes about code style, processes and procedures, best practices, etc.
