@@ -1,9 +1,4 @@
 
-## Prerequisites
-
-Software that needs to be installed and available from the command line:
-
-* Node 20.6.1
 
 
 ## Intro
