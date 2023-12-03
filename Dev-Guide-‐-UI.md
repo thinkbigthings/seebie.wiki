@@ -115,6 +115,6 @@ but need to update the security exceptions for Mac.
 See [how to do that here](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac)
 
 Don't forget to update 
-- The README with the new version numbers
+- The README and the Wiki with the new version numbers
 - The github actions yaml files
 - The build.gradle and the node gradle plugin
