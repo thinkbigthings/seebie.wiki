@@ -1,4 +1,38 @@
 
+## Prerequisites
+
+Software that needs to be installed and available from the command line:
+
+* Node 20.6.1
+
+
+## Intro
+
+This project runs with Vite.
+
+
+
+## Available Scripts
+
+In the project directory, you can run:
+
+### `npm run start`
+
+Runs the app in the development mode.
+Open the listed url to open in a browser.
+
+The page will reload if you make edits.
+You will also see any lint errors in the console.
+
+### `npm run build`
+
+Builds the app for production to the `build` folder.
+It correctly bundles React in production mode and optimizes the build for the best performance.
+
+The build is minified and the filenames include the hashes.
+Your app is ready to be deployed!
+
+
 ## Icons
 
 This project uses [Font Awesome](https://fontawesome.com) for icons.
