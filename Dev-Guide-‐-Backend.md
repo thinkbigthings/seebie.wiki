@@ -137,7 +137,7 @@ will allow us to run standalone.
 
 ## Debugging
 
-Right click the main class and "Debug Application (main)"
+Right-click the main class and "Debug Application (main)"
 
 ## Testing
 
