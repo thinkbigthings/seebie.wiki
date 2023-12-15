@@ -28,54 +28,59 @@ In a competitive job market, developers are more likely to choose and stay at a 
 that provides a positive DX over one that ensures they able to work with modern tools and
 technologies that allow them to do their best work. Developers (the good ones, anyway) love to feel productive.
 
-## What are specific examples of DX on this project?
 
-### Invest the time to keep tech up to date
 
-Framework and dependency upgrades have bug fixes and simplify your code. This translates to less
-time spent on bugs and more time spent on features. Specific examples: 
-- Migrating to Vite from CRA fixed an offline bug I never got around to fixing 
-but which had been causing friction in UI development 
-- Upgrading to Spring Boot 3.2 introduced RestClient which motivated me to replace my home-grown client with it,
-enabling the deletion of hundreds of lines of code and simplifying the code that remained, and leaving 
-an approach that is documented online and has a community of people who can help you when you get stuck
-- The Spring Boot upgrade also introduced improved support for Testcontainers which reduced configuration
-and some manual dev work (managing leftover containers).
-
-### Invest the time to keep the build fast
+### Keep the build fast
 
 If you notice the build getting slower, take the time to investigate why and remediate it.
-Benefits of small build times:
-- more likely to run it frequently and catch bugs early
-- keep the work context in mind instead of context switching from having to wait for the build
+Benefits of fast build times:
+- we are more likely to run it frequently and catch bugs early
+- we prevent context switching from having to wait for the build
 
-Specific examples: 
-- When upgrading Testcontainer support, the builds were taking longer (50s for tests went to ~70s, 
-a nearly 50% increase) due to the default setup, and I did the work to restore the original time.
-- When refactoring GitHub actions, using reusable workflows involved passing more data around 
-and the deployment build went from 2m to 3.5m, I did the work to redesign them to reuse work at the right place and time 
-to restore deployment time back to 2m. 
-- These things continuously add up unless you constantly pay attention to them.
+
+### Keep all cycle times fast
+
+The build needs to be fast, that's a given. But there are other cycles that need to be fast too.
+- To see results of a change, the front end uses hot reload 
+- To see the results of making changes to a test, favor running just the one test instead of a full build
+- Favor running tests in the IDE instead of the command line
+- Favor using incremental builds instead of full builds
+
+### Keep tech up to date
+
+Framework and dependency upgrades have bug fixes and simplify your code. This translates to less
+time spent on bugs and more time spent on features. 
+
+Upgrades to runtimes like Java and Node have performance improvements 
+that can make your builds and your code run faster.
+
+Build tools often have performance improvements, 
+and new features that can simplify your build and deployment process.
+
 
 ### Reduce cognitive load
 
-- Take advantage of things like Dependabot. Allowing it to 
+- Eliminate warnings. When warnings become noise and are ignored, they can hide real issues.
+- Take advantage of automated security scans like Dependabot. Allowing it to 
 automatically open PRs to fix security vulnerabilities is a big time saver and eliminates 
 the manual work required to keep dependencies up to date.
 - Remove dead or unused code. There is always a temptation to keep something "just in case"
 when really the principle of YAGNI (You Ain't Gonna Need It) should be your guide.
+The cognitive load of seeing the code, remembering that it's unused (or worse, wondering if it's unused)
+and deciding to move one, are all steps of friction that add up to the overall cognitive load 
+of development on the project.
 - Define small pieces of work with well-defined boundaries. Use Value Analysis to determine what is valuable and
 do work in an order that builds abilities to do the next steps of work.
 - Write the simplest possible implementation that works. Remember that quote from Mark Twain?
 "I didn't have time to write a short letter, so I wrote a long one instead."
-Complexity is the enemy of DX: Complexity is alluring, it is fun, it makes you feel smart... 
+Complexity is the enemy of DX: Complexity is alluring and fun... 
 But it is deceptive because it feels easy enough as you think through it, but when another developer
-(or you, 6 months later) has to work with it, all of that information and thought is lost.
+(or you, 6 months later) has to work with it, all of that information and context is lost.
 Write for the future reader, not for the present puzzle-solver.
 - Prioritize clarity over cleverness. Use comments to describe why, not what. Eschew cyclomatic complexity.
-- Consistency of coding approaches - if you change an approach in one place, 
+- Use consistency of coding approaches - if you change an approach in one place, 
 change it everywhere before considering it done and moving on.
-- Using AI appropriately, as a better Google, as a brainstorming partner, 
+- Using AI appropriately: as a better Google, as a brainstorming partner, 
 as a virtual tech lead to help you troubleshoot issues.
 - Following cloud native guidelines, see CNCF, and [https://12factor.net/ ](https://12factor.net/ )
 
