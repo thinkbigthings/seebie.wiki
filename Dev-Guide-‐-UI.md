@@ -77,7 +77,7 @@ IntelliJ supports debugging JS in the IDE:
 - Start the server from services section, you can Run or Debug
 - Run `npm run start` (do not use a debug configuration)
 - Use a "JavaScript Debug" configuration with the URL set to the url of the JS dev server
-  (or the host/port configured by npm start)
+  (or the host/port configured by npm start) For example, https://localhost:5173
 - Set breakpoints in JS files in IntelliJ and enjoy your debugging!
 
 ## Update Dependencies

@@ -43,8 +43,10 @@ Benefits of fast build times:
 The build needs to be fast, that's a given. But there are other cycles that need to be fast too.
 - To see results of a change, the front end uses hot reload 
 - To see the results of making changes to a test, favor running just the one test instead of a full build
-- Favor running tests in the IDE instead of the command line
+- Favor running unit/integration tests in the IDE instead of the command line
 - Favor using incremental builds instead of full builds
+- Ensure that you can always debug front/back end in the IDE
+
 
 ### Keep tech up to date
 
@@ -61,6 +63,7 @@ and new features that can simplify your build and deployment process.
 ### Reduce cognitive load
 
 - Eliminate warnings. When warnings become noise and are ignored, they can hide real issues.
+- Eliminate TODO comments. When TODOs become noise and are ignored, they can hide real issues.
 - Take advantage of automated security scans like Dependabot. Allowing it to 
 automatically open PRs to fix security vulnerabilities is a big time saver and eliminates 
 the manual work required to keep dependencies up to date.

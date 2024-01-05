@@ -55,18 +55,11 @@ which when ready is merged directly to master.
 
 ### Develop
 
-- [x] Favor incremental builds and fast feedback cycle
 - [x] Must satisfy acceptance criteria
 - [x] Must be covered by automated functional tests
 - [x] Must be covered by security and validation tests, both positive and negative
-- [x] Must verify zero downtime transition
-- [x] Must pass a manual test locally
-
-### Protect the Process
-
-- [x] Can run unit/integration tests in IDE
+- [x] Must pass at least one manual test
 - [x] Review test coverage, coverage > 40%
-- [x] Can debug front/back end in IDE
 - [x] Docs (like README's) are up-to-date
 
 ### Merge
