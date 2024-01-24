@@ -25,8 +25,10 @@ they can focus on the problems of delivering high quality software rather than t
 problems of dealing with inadequate resources or high-friction processes. 
 - A great developer experience is critical for great developers.
 In a competitive job market, developers are more likely to choose and stay at a company 
-that provides a positive DX over one that ensures they able to work with modern tools and
-technologies that allow them to do their best work. Developers (the good ones, anyway) love to feel productive.
+that provides a positive DX over one that does not. 
+We need to ensure that developers are able to work with modern tools and
+technologies that allow them to do their best work. 
+Developers (the good ones, anyway) love to feel productive.
 
 
 
@@ -62,13 +64,18 @@ and new features that can simplify your build and deployment process.
 
 ### Reduce cognitive load
 
-- Eliminate warnings. When warnings become noise and are ignored, they can hide real issues.
+- Institutional knowledge is best stored in writing, not in people's notoriously unreliable brains.
+If you have to remember it, it's taking up space in your brain that could be used for other things.
+Write it down. Culture of writing comes from the top. Write it down.
+- Eliminate compiler warnings. When warnings become noise and are ignored, they can hide real issues.
 - Eliminate TODO comments. When TODOs become noise and are ignored, they can hide real issues.
+- Eliminate flaky tests. When tests failures become noise and are ignored, they can hide real issues.
+- Not to mention, they waste time and cause frustration. A flaky test is a broken test.
 - Take advantage of automated security scans like Dependabot. Allowing it to 
 automatically open PRs to fix security vulnerabilities is a big time saver and eliminates 
 the manual work required to keep dependencies up to date.
 - Remove dead or unused code. There is always a temptation to keep something "just in case"
-when really the principle of YAGNI (You Ain't Gonna Need It) should be your guide.
+when really the principle of YAGNI (You Ain't Gonna Need It) should be ayour guide.
 The cognitive load of seeing the code, remembering that it's unused (or worse, wondering if it's unused)
 and deciding to move one, are all steps of friction that add up to the overall cognitive load 
 of development on the project.
