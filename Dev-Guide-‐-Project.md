@@ -27,12 +27,6 @@ Alternatively, from the server folder, start the server with
 To build a JAR file that can be deployed and run,
 use the command `gradlew build` from the base project folder.
 
-To run the fully built application,
-cd to the server folder (so you can access properties)
-and run e.g. `java --enable-preview -Dapp.security.rememberMe.key="none" -jar build/libs/server-1.0-SNAPSHOT.jar`
-Then in the browser go to `https://localhost:9000`
-
-
 ### Running from IDE
 
 Run configuration may need to be set to the appropriate version of Java.

@@ -42,6 +42,9 @@ Benefits of fast build times:
 
 ### Keep all cycle times fast
 
+The Cycle Time is the time it takes to go from an idea to a working feature in production.
+
+Here though we are talking about developer cycles.
 The build needs to be fast, that's a given. But there are other cycles that need to be fast too.
 - To see results of a change, the front end uses hot reload 
 - To see the results of making changes to a test, favor running just the one test instead of a full build
@@ -66,11 +69,11 @@ and new features that can simplify your build and deployment process.
 
 - Institutional knowledge is best stored in writing, not in people's notoriously unreliable brains.
 If you have to remember it, it's taking up space in your brain that could be used for other things.
-Write it down. Culture of writing comes from the top. Write it down.
+Write it down. A culture of writing comes from the top. Write it down.
 - Eliminate compiler warnings. When warnings become noise and are ignored, they can hide real issues.
 - Eliminate TODO comments. When TODOs become noise and are ignored, they can hide real issues.
 - Eliminate flaky tests. When tests failures become noise and are ignored, they can hide real issues.
-- Not to mention, they waste time and cause frustration. A flaky test is a broken test.
+Not to mention, they waste time and cause frustration. A flaky test is a broken test.
 - Take advantage of automated security scans like Dependabot. Allowing it to 
 automatically open PRs to fix security vulnerabilities is a big time saver and eliminates 
 the manual work required to keep dependencies up to date.
@@ -79,6 +82,7 @@ when really the principle of YAGNI (You Ain't Gonna Need It) should be ayour gui
 The cognitive load of seeing the code, remembering that it's unused (or worse, wondering if it's unused)
 and deciding to move one, are all steps of friction that add up to the overall cognitive load 
 of development on the project.
+
 - Define small pieces of work with well-defined boundaries. Use Value Analysis to determine what is valuable and
 do work in an order that builds abilities to do the next steps of work.
 - Write the simplest possible implementation that works. Remember that quote from Mark Twain?
@@ -88,9 +92,13 @@ But it is deceptive because it feels easy enough as you think through it, but wh
 (or you, 6 months later) has to work with it, all of that information and context is lost.
 Write for the future reader, not for the present puzzle-solver.
 - Prioritize clarity over cleverness. Use comments to describe why, not what. Eschew cyclomatic complexity.
+- Maintain cohesion in your source code. Large files are a hint that the code is doing too much
+and is probably not cohesive. There is no hard and fast rule, but a reasonable target is 200-300 lines.
+An interesting metric is a plot of line counts across your source code, for example
+`find reactjs/src -name '*.jsx' -exec wc -l {} + | awk '{print $1}' | sort -nr`
 - Use consistency of coding approaches - if you change an approach in one place, 
 change it everywhere before considering it done and moving on.
 - Using AI appropriately: as a better Google, as a brainstorming partner, 
 as a virtual tech lead to help you troubleshoot issues.
-- Following cloud native guidelines, see CNCF, and [https://12factor.net/ ](https://12factor.net/ )
+- Follow cloud native guidelines, see [https://12factor.net/ ](https://12factor.net/ )
 
