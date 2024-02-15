@@ -58,8 +58,8 @@ which when ready is merged directly to master.
 
 ### Merge
 
-- [x] Create PR
-- [x] Squash merge to master
+- [x] Create PR (master has a branch protection rule to only allow merge from PR)
+- [x] Squash merge to master 
 - [x] Delete remote and local branch
 
 ### Stage

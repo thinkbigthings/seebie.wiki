@@ -67,6 +67,8 @@ and new features that can simplify your build and deployment process.
 
 ### Reduce cognitive load
 
+- Problems require time to fix: make every effort to prevent problems in the first place.
+For example: Require branch protection rules to only allow or merge to master from PR, and disallow push to master.
 - Institutional knowledge is best stored in writing, not in people's notoriously unreliable brains.
 If you have to remember it, it's taking up space in your brain that could be used for other things.
 Write it down. A culture of writing comes from the top. Write it down.
