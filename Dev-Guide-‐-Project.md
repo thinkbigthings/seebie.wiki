@@ -1,11 +1,5 @@
 
 
-## Build Reports
-
-If this doesn't work, might need to put into github pages and link to that...
-[JaCoCo Report](reports/jacoco/test/html/index.html)
-
-
 ## Project Structure
 
 ### Web
