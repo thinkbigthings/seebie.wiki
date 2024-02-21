@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ChallengeService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">server</a> &gt; <a href="index.source.html" class="el_package">com.seebie.server.service</a> &gt; <span class="el_source">ChallengeService.java</span></div><h1>ChallengeService.java</h1><pre class="source lang-java linenums">package com.seebie.server.service;
+
+import com.seebie.server.dto.Challenge;
+import com.seebie.server.dto.ChallengeDetails;
+import com.seebie.server.dto.ChallengeList;
+import com.seebie.server.mapper.dtotoentity.UnsavedChallengeListMapper;
+import com.seebie.server.repository.ChallengeRepository;
+import com.seebie.server.repository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import static com.seebie.server.service.ChallengeService.ChallengeCategory.*;
+import static java.util.stream.Collectors.groupingBy;
+
+
+@Service
+public class ChallengeService {
+
+    private UserRepository userRepo;
+    private ChallengeRepository challengeRepo;
+    private UnsavedChallengeListMapper toEntity;
+
+<span class="fc" id="L29">    public ChallengeService(UserRepository userRepo, ChallengeRepository challengeRepo, UnsavedChallengeListMapper toEntity) {</span>
+<span class="fc" id="L30">        this.userRepo = userRepo;</span>
+<span class="fc" id="L31">        this.challengeRepo = challengeRepo;</span>
+<span class="fc" id="L32">        this.toEntity = toEntity;</span>
+<span class="fc" id="L33">    }</span>
+
+    @Transactional
+    public ChallengeDetails saveNew(String username, Challenge challenge) {
+
+        // The computed value for timeAsleep isn't calculated until the transaction is closed
+        // so the entity does not have the correct value here.
+<span class="fc" id="L40">        var entity = challengeRepo.save(toEntity.toUnsavedEntity(username, challenge));</span>
+<span class="fc" id="L41">        return new ChallengeDetails(entity.getId(), entity.getName(), entity.getDescription(), entity.getStart(), entity.getFinish());</span>
+    }
+
+    @Transactional
+    public void update(String username, Long challengeId, Challenge dto) {
+
+<span class="fc" id="L47">        var entity = challengeRepo.findByUsername(username, challengeId)</span>
+<span class="pc" id="L48">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Challenge not found&quot;));</span>
+
+<span class="fc" id="L50">        entity.setChallengeData(dto.name(), dto.description(), dto.start(), dto.finish());</span>
+<span class="fc" id="L51">    }</span>
+
+    @Transactional(readOnly = true)
+    public Challenge retrieve(String username, Long challengeId) {
+<span class="fc" id="L55">        return challengeRepo.findDtoBy(username, challengeId)</span>
+<span class="pc" id="L56">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Challenge not found&quot;));</span>
+    }
+
+    @Transactional
+    public void remove(String username, Long challengeId) {
+<span class="fc" id="L61">        challengeRepo.findByUsername(username, challengeId)</span>
+<span class="fc" id="L62">                .ifPresentOrElse(challengeRepo::delete, () -&gt; {</span>
+<span class="nc" id="L63">                    throw new EntityNotFoundException(STR.&quot;No challenge with id \{challengeId} found for user \{username}&quot;);</span>
+                });
+<span class="fc" id="L65">    }</span>
+
+    @Transactional(readOnly = true)
+    public ChallengeList getChallenges(String username, LocalDate today) {
+<span class="fc" id="L69">        return sortChallenges(challengeRepo.findAllByUsername(username), today);</span>
+    }
+
+    public ChallengeList sortChallenges(List&lt;ChallengeDetails&gt; challenges, LocalDate today) {
+
+<span class="fc" id="L74">        var groupedChallenges = challenges.stream().collect(groupingBy(c -&gt; categorize(c.challenge(), today)));</span>
+
+<span class="fc" id="L76">        List&lt;ChallengeDetails&gt; completed = groupedChallenges.getOrDefault(COMPLETED, List.of());</span>
+<span class="fc" id="L77">        List&lt;ChallengeDetails&gt; upcoming = groupedChallenges.getOrDefault(UPCOMING, List.of());</span>
+<span class="fc" id="L78">        List&lt;ChallengeDetails&gt; current = groupedChallenges.getOrDefault(CURRENT, List.of());</span>
+
+<span class="fc" id="L80">        return new ChallengeList(current, completed, upcoming);</span>
+    }
+
+<span class="fc" id="L83">    public enum ChallengeCategory {</span>
+<span class="fc" id="L84">        COMPLETED, UPCOMING, CURRENT;</span>
+    }
+
+    public ChallengeCategory categorize(Challenge challenge, LocalDate today) {
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        if (challenge.finish().isBefore(today)) {</span>
+<span class="fc" id="L89">            return COMPLETED;</span>
+        }
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        if (challenge.start().isAfter(today)) {</span>
+<span class="fc" id="L92">            return UPCOMING;</span>
+        }
+<span class="fc" id="L94">        return CURRENT;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

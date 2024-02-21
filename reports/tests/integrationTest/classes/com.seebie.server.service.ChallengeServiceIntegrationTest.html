@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - ChallengeServiceIntegrationTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>ChallengeServiceIntegrationTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.seebie.server.service.html">com.seebie.server.service</a> &gt; ChallengeServiceIntegrationTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">5</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.792s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">testChallengeNameAcrossUsers()</td>
+<td class="success">0.225s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testChallengeUniqueNamePerUser()</td>
+<td class="success">0.137s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testConstraintStopAfterStart()</td>
+<td class="success">0.144s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testDelete()</td>
+<td class="success">0.141s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testRetrieveAndUpdate()</td>
+<td class="success">0.145s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>2024-02-19T17:45:56.460-05:00  INFO 78950 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.seebie.server.service.ChallengeServiceIntegrationTest]: ChallengeServiceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2024-02-19T17:45:56.467-05:00  INFO 78950 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.seebie.server.Application for test class com.seebie.server.service.ChallengeServiceIntegrationTest
+2024-02-19T17:45:56.477-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:56.557-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:56.565-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:56.570-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:56.575-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:56.578-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:56.586-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:56.589-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:56.594-05:00  INFO 78950 --- [    Test worker] org.hibernate.orm.jdbc.batch             : HHH100503: On release of batch it still contained JDBC statements
+2024-02-19T17:45:56.594-05:00 ERROR 78950 --- [    Test worker] org.hibernate.orm.jdbc.batch             : HHH100501: Exception executing batch [java.sql.BatchUpdateException: Batch entry 0 insert into challenge (description,finish,name,start,user_id,id) values ('Laborum ex assumenda et consectetur tempora doloremque. Omnis iste pariatur deleniti earum sapiente ut voluptas. Dolor et fugiat architecto enim fugiat.','2024-03-03 -05','Qo''noS f8a63c5e-03cc-41ef-9ca2-a8e58c789cf3','2024-02-18 -05',29,59) was aborted: ERROR: duplicate key value violates unique constraint &quot;challenge_user_id_name_key&quot;
+  Detail: Key (user_id, name)=(29, Qo'noS f8a63c5e-03cc-41ef-9ca2-a8e58c789cf3) already exists.  Call getNextException to see other errors in the batch.], SQL: insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:56.594-05:00  WARN 78950 --- [    Test worker] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2024-02-19T17:45:56.594-05:00 ERROR 78950 --- [    Test worker] o.h.engine.jdbc.spi.SqlExceptionHelper   : Batch entry 0 insert into challenge (description,finish,name,start,user_id,id) values ('Laborum ex assumenda et consectetur tempora doloremque. Omnis iste pariatur deleniti earum sapiente ut voluptas. Dolor et fugiat architecto enim fugiat.','2024-03-03 -05','Qo''noS f8a63c5e-03cc-41ef-9ca2-a8e58c789cf3','2024-02-18 -05',29,59) was aborted: ERROR: duplicate key value violates unique constraint &quot;challenge_user_id_name_key&quot;
+  Detail: Key (user_id, name)=(29, Qo'noS f8a63c5e-03cc-41ef-9ca2-a8e58c789cf3) already exists.  Call getNextException to see other errors in the batch.
+2024-02-19T17:45:56.594-05:00 ERROR 78950 --- [    Test worker] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint &quot;challenge_user_id_name_key&quot;
+  Detail: Key (user_id, name)=(29, Qo'noS f8a63c5e-03cc-41ef-9ca2-a8e58c789cf3) already exists.
+2024-02-19T17:45:56.614-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:56.699-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:56.704-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:56.709-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:56.714-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:56.798-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:56.808-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:56.811-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:56.822-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:56.829-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:56.832-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:56.834-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:56.839-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:56.917-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:56.934-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:56.935-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:56.938-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:56.941-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:56.947-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select c1_0.name,c1_0.description,c1_0.start,c1_0.finish from challenge c1_0 join app_user u1_0 on u1_0.id=c1_0.user_id where u1_0.username=? and c1_0.id=?
+2024-02-19T17:45:56.953-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select c1_0.id,c1_0.description,c1_0.finish,c1_0.name,c1_0.start,c1_0.user_id from challenge c1_0 join app_user u1_0 on u1_0.id=c1_0.user_id where u1_0.username=? and c1_0.id=?
+2024-02-19T17:45:56.961-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : update challenge set description=?,finish=?,name=?,start=?,user_id=? where id=?
+2024-02-19T17:45:56.973-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select c1_0.name,c1_0.description,c1_0.start,c1_0.finish from challenge c1_0 join app_user u1_0 on u1_0.id=c1_0.user_id where u1_0.username=? and c1_0.id=?
+2024-02-19T17:45:56.984-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:57.065-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:57.070-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:57.088-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:57.091-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select c1_0.id,c1_0.name,c1_0.description,c1_0.start,c1_0.finish from challenge c1_0 join app_user u1_0 on u1_0.id=c1_0.user_id where u1_0.username=? order by c1_0.finish
+2024-02-19T17:45:57.095-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:57.097-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:57.100-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select c1_0.id,c1_0.name,c1_0.description,c1_0.start,c1_0.finish from challenge c1_0 join app_user u1_0 on u1_0.id=c1_0.user_id where u1_0.username=? order by c1_0.finish
+2024-02-19T17:45:57.104-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select c1_0.id,c1_0.description,c1_0.finish,c1_0.name,c1_0.start,c1_0.user_id from challenge c1_0 join app_user u1_0 on u1_0.id=c1_0.user_id where u1_0.username=? and c1_0.id=?
+2024-02-19T17:45:57.113-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : delete from challenge where id=?
+2024-02-19T17:45:57.120-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select c1_0.id,c1_0.name,c1_0.description,c1_0.start,c1_0.finish from challenge c1_0 join app_user u1_0 on u1_0.id=c1_0.user_id where u1_0.username=? order by c1_0.finish
+2024-02-19T17:45:57.125-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:57.202-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:57.215-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:57.221-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:57.232-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:57.241-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:57.266-05:00  INFO 78950 --- [    Test worker] org.hibernate.orm.jdbc.batch             : HHH100503: On release of batch it still contained JDBC statements
+2024-02-19T17:45:57.266-05:00 ERROR 78950 --- [    Test worker] org.hibernate.orm.jdbc.batch             : HHH100501: Exception executing batch [java.sql.BatchUpdateException: Batch entry 0 insert into challenge (description,finish,name,start,user_id,id) values ('','2024-02-12 -05','title','2024-02-19 -05',34,64) was aborted: ERROR: new row for relation &quot;challenge&quot; violates check constraint &quot;stop_after_start&quot;
+  Detail: Failing row contains (64, 34, 2024-02-19, 2024-02-12, title, ).  Call getNextException to see other errors in the batch.], SQL: insert into challenge (description,finish,name,start,user_id,id) values (?,?,?,?,?,?)
+2024-02-19T17:45:57.266-05:00  WARN 78950 --- [    Test worker] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23514
+2024-02-19T17:45:57.266-05:00 ERROR 78950 --- [    Test worker] o.h.engine.jdbc.spi.SqlExceptionHelper   : Batch entry 0 insert into challenge (description,finish,name,start,user_id,id) values ('','2024-02-12 -05','title','2024-02-19 -05',34,64) was aborted: ERROR: new row for relation &quot;challenge&quot; violates check constraint &quot;stop_after_start&quot;
+  Detail: Failing row contains (64, 34, 2024-02-19, 2024-02-12, title, ).  Call getNextException to see other errors in the batch.
+2024-02-19T17:45:57.266-05:00 ERROR 78950 --- [    Test worker] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: new row for relation &quot;challenge&quot; violates check constraint &quot;stop_after_start&quot;
+  Detail: Failing row contains (64, 34, 2024-02-19, 2024-02-12, title, ).
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.4</a> at Feb 19, 2024, 5:45:59 PM</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SleepData.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">server</a> &gt; <a href="index.source.html" class="el_package">com.seebie.server.dto</a> &gt; <span class="el_source">SleepData.java</span></div><h1>SleepData.java</h1><pre class="source lang-java linenums">package com.seebie.server.dto;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Optional;
+
+import static java.util.Objects.isNull;
+
+/**
+ *
+ * @param notes
+ * @param minutesAwake
+ * @param startTime
+ * @param stopTime
+ * @param zoneId A zone id parsable by ZoneId.of() Also see https://www.iana.org/time-zones
+ */
+public record SleepData(@NotNull String notes,
+                        @PositiveOrZero int minutesAwake,
+                        @NotNull ZonedDateTime startTime,
+                        @NotNull ZonedDateTime stopTime,
+                        @ZoneIdConstraint String zoneId)
+{
+
+<span class="fc" id="L28">    public SleepData(String notes, int minutesAwake, ZonedDateTime startTime, ZonedDateTime stopTime, String zoneId) {</span>
+
+<span class="fc" id="L30">        this.notes = notes;</span>
+<span class="fc" id="L31">        this.minutesAwake = minutesAwake;</span>
+
+<span class="fc" id="L33">        this.startTime = Optional.ofNullable(startTime)</span>
+<span class="fc" id="L34">                .map(t -&gt; t.truncatedTo(ChronoUnit.MINUTES))</span>
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">                .map(t -&gt; isNull(zoneId) ? t : t.withZoneSameInstant(ZoneId.of(zoneId)))</span>
+<span class="fc" id="L36">                .orElse(null);</span>
+
+<span class="fc" id="L38">        this.stopTime = Optional.ofNullable(stopTime)</span>
+<span class="fc" id="L39">                .map(t -&gt; t.truncatedTo(ChronoUnit.MINUTES))</span>
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">                .map(t -&gt; isNull(zoneId) ? t : t.withZoneSameInstant(ZoneId.of(zoneId)))</span>
+<span class="fc" id="L41">                .orElse(null);</span>
+
+<span class="fc" id="L43">        this.zoneId = zoneId;</span>
+<span class="fc" id="L44">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

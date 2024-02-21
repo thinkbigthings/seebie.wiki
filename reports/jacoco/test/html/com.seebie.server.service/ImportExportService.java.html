@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ImportExportService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">server</a> &gt; <a href="index.source.html" class="el_package">com.seebie.server.service</a> &gt; <span class="el_source">ImportExportService.java</span></div><h1>ImportExportService.java</h1><pre class="source lang-java linenums">package com.seebie.server.service;
+
+import com.seebie.server.dto.ChallengeDetails;
+import com.seebie.server.dto.SleepData;
+import com.seebie.server.dto.SleepDetails;
+import com.seebie.server.dto.UserData;
+import com.seebie.server.mapper.dtotoentity.UnsavedChallengeListMapper;
+import com.seebie.server.mapper.dtotoentity.UnsavedSleepListMapper;
+import com.seebie.server.repository.ChallengeRepository;
+import com.seebie.server.repository.SleepRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class ImportExportService {
+
+<span class="fc" id="L21">    private static Logger LOG = LoggerFactory.getLogger(ImportExportService.class);</span>
+
+    private SleepRepository sleepRepository;
+    private ChallengeRepository challengeRepository;
+    private UnsavedSleepListMapper toUnsavedSleepEntity;
+    private UnsavedChallengeListMapper toUnsavedChallengeEntity;
+
+    public ImportExportService(SleepRepository sleepRepository,  ChallengeRepository challengeRepository,
+<span class="fc" id="L29">                               UnsavedSleepListMapper entityMapper, UnsavedChallengeListMapper challengeMapper) {</span>
+<span class="fc" id="L30">        this.sleepRepository = sleepRepository;</span>
+<span class="fc" id="L31">        this.challengeRepository = challengeRepository;</span>
+<span class="fc" id="L32">        this.toUnsavedSleepEntity = entityMapper;</span>
+<span class="fc" id="L33">        this.toUnsavedChallengeEntity = challengeMapper;</span>
+<span class="fc" id="L34">    }</span>
+
+    @Transactional(readOnly = true)
+    public UserData retrieveUserData(String username) {
+
+<span class="fc" id="L39">        var sleepData = sleepRepository.findAllByUsername(username).stream()</span>
+<span class="fc" id="L40">                .map(SleepDetails::sleepData)</span>
+<span class="fc" id="L41">                .toList();</span>
+
+<span class="fc" id="L43">        var challengeData = challengeRepository.findAllByUsername(username).stream()</span>
+<span class="fc" id="L44">                .map(ChallengeDetails::challenge)</span>
+<span class="fc" id="L45">                .toList();</span>
+
+<span class="fc" id="L47">        return new UserData(sleepData, challengeData);</span>
+    }
+
+    @Transactional
+    public long saveUserData(String username, UserData parsedData) {
+
+<span class="fc" id="L53">        var sleepEntities = toUnsavedSleepEntity.apply(username, parsedData.sleepData());</span>
+<span class="fc" id="L54">        var challengeEntities = toUnsavedChallengeEntity.apply(username, parsedData.challengeData());</span>
+
+<span class="fc" id="L56">        challengeRepository.saveAll(challengeEntities);</span>
+<span class="fc" id="L57">        long numSleepEntities = sleepRepository.saveAll(sleepEntities).size();</span>
+
+<span class="fc" id="L59">        return numSleepEntities;</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;SleepDetails&gt; retrieveSleepDetails(String username) {
+<span class="nc" id="L64">        return sleepRepository.findAllByUsername(username);</span>
+    }
+
+    @Transactional
+    public long saveSleepData(String username, List&lt;SleepData&gt; parsedData) {
+
+<span class="nc" id="L70">        var entityList = toUnsavedSleepEntity.apply(username, parsedData);</span>
+<span class="nc" id="L71">        int count = sleepRepository.saveAll(entityList).size();</span>
+
+<span class="nc" id="L73">        return count;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

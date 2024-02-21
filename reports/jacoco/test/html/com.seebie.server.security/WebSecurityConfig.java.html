@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WebSecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">server</a> &gt; <a href="index.source.html" class="el_package">com.seebie.server.security</a> &gt; <span class="el_source">WebSecurityConfig.java</span></div><h1>WebSecurityConfig.java</h1><pre class="source lang-java linenums">package com.seebie.server.security;
+
+import com.seebie.server.AppProperties;
+import com.seebie.server.entity.Role;
+import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.ObjectPostProcessor;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.RememberMeServices;
+import org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl;
+import org.springframework.security.web.authentication.rememberme.PersistentTokenBasedRememberMeServices;
+import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.savedrequest.NullRequestCache;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.util.matcher.RequestMatcher;
+
+import javax.sql.DataSource;
+import java.util.List;
+
+@Configuration
+@EnableMethodSecurity
+public class WebSecurityConfig {
+
+<span class="fc" id="L35">    private static Logger LOG = LoggerFactory.getLogger(WebSecurityConfig.class);</span>
+
+    public static final String SESSION_COOKIE = &quot;SESSION&quot;;
+    public static final String REMEMBER_ME_COOKIE = &quot;remember-me&quot;;
+
+    private AppProperties.Security.RememberMe rememberMeConfig;
+
+<span class="fc" id="L42">    public WebSecurityConfig(AppProperties app) {</span>
+<span class="fc" id="L43">        rememberMeConfig = app.security().rememberMe();</span>
+<span class="fc" id="L44">    }</span>
+
+    // This can be replaced with a simpler API call as of Spring Security 6.1.0
+    // See https://github.com/spring-projects/spring-security/issues/12031
+    private static class BasicAuthPostProcessor implements ObjectPostProcessor&lt;BasicAuthenticationFilter&gt; {
+        @Override
+        public &lt;O extends BasicAuthenticationFilter&gt; O postProcess(O filter) {
+<span class="fc" id="L51">            filter.setSecurityContextRepository(new HttpSessionSecurityContextRepository());</span>
+<span class="fc" id="L52">            return filter;</span>
+        }
+    }
+
+    @Bean
+    public PasswordEncoder createPasswordEncoder() {
+<span class="fc" id="L58">        return PasswordEncoderFactories.createDelegatingPasswordEncoder();</span>
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http, RememberMeServices rememberMeServices) throws Exception {
+
+<span class="fc" id="L64">        var paths = List.of(&quot;/&quot;, &quot;/index.html&quot;, &quot;/favicon.ico&quot;, &quot;/manifest.json&quot;, &quot;/assets/**&quot;);</span>
+<span class="fc" id="L65">        var openEndpoints = paths.stream().map(AntPathRequestMatcher::new).toList().toArray(new RequestMatcher[paths.size()]);</span>
+
+<span class="fc" id="L67">        http</span>
+<span class="fc" id="L68">            .requiresChannel(channel -&gt; channel.anyRequest().requiresSecure())</span>
+<span class="fc" id="L69">            .authorizeHttpRequests(customizer -&gt; customizer</span>
+<span class="fc" id="L70">                    .requestMatchers(EndpointRequest.toAnyEndpoint()).hasRole(Role.ADMIN.name())</span>
+<span class="fc" id="L71">                    .requestMatchers(openEndpoints).permitAll()</span>
+<span class="fc" id="L72">                    .anyRequest().authenticated())</span>
+<span class="fc" id="L73">            .httpBasic(basic -&gt; basic.withObjectPostProcessor(new BasicAuthPostProcessor()))</span>
+<span class="fc" id="L74">            .requestCache(cache -&gt; cache.requestCache(new NullRequestCache()))</span>
+<span class="fc" id="L75">            .sessionManagement(session -&gt; session</span>
+<span class="fc" id="L76">                    .invalidSessionStrategy((request, response) -&gt; {</span>
+<span class="fc" id="L77">                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);</span>
+<span class="fc" id="L78">                        response.getWriter().write(&quot;Session expired or invalid&quot;);</span>
+<span class="fc" id="L79">                        LOG.info(&quot;Session expired or invalid. Request cookies: &quot; + request.getHeader(&quot;Cookie&quot;));</span>
+<span class="fc" id="L80">                    })</span>
+<span class="fc" id="L81">                    .maximumSessions(1)</span>
+<span class="fc" id="L82">                    .maxSessionsPreventsLogin(true))</span>
+<span class="fc" id="L83">            .csrf((csrf) -&gt; csrf.disable())</span>
+<span class="fc" id="L84">            .logout(config -&gt; config</span>
+<span class="pc" id="L85">                    .addLogoutHandler((req, resp, auth) -&gt; LOG.info(&quot;Logged out auth: &quot; + auth))</span>
+<span class="fc" id="L86">                    .invalidateHttpSession(true)</span>
+<span class="fc" id="L87">                    .clearAuthentication(true)</span>
+<span class="fc" id="L88">                    .deleteCookies(SESSION_COOKIE, REMEMBER_ME_COOKIE)</span>
+            )
+<span class="fc" id="L90">            .rememberMe(config -&gt; config</span>
+<span class="fc" id="L91">                    .rememberMeServices(rememberMeServices)</span>
+<span class="fc" id="L92">                    .key(rememberMeConfig.key())</span>
+<span class="fc" id="L93">                    .tokenValiditySeconds(rememberMeConfig.tokenValiditySeconds()));</span>
+
+<span class="fc" id="L95">        return http.build();</span>
+    }
+
+    @Bean
+    public PersistentTokenRepository persistentTokenRepository(DataSource dataSource) {
+<span class="fc" id="L100">        JdbcTokenRepositoryImpl tokenRepository = new JdbcTokenRepositoryImpl();</span>
+<span class="fc" id="L101">        tokenRepository.setDataSource(dataSource);</span>
+<span class="fc" id="L102">        return tokenRepository;</span>
+    }
+
+    @Bean
+    public RememberMeServices rememberMeServices(PersistentTokenRepository persistentTokenRepo, UserDetailsService userDetailsService) {
+
+<span class="fc" id="L108">        var rememberMe = new PersistentTokenBasedRememberMeServices(rememberMeConfig.key(), userDetailsService, persistentTokenRepo);</span>
+
+<span class="fc" id="L110">        rememberMe.setParameter(REMEMBER_ME_COOKIE);</span>
+<span class="fc" id="L111">        rememberMe.setTokenValiditySeconds(rememberMeConfig.tokenValiditySeconds());</span>
+<span class="fc" id="L112">        rememberMe.setCookieName(REMEMBER_ME_COOKIE);</span>
+<span class="fc" id="L113">        rememberMe.setUseSecureCookie(true);</span>
+
+<span class="fc" id="L115">        return rememberMe;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

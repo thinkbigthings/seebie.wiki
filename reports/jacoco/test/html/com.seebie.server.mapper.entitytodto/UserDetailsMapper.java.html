@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserDetailsMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">server</a> &gt; <a href="index.source.html" class="el_package">com.seebie.server.mapper.entitytodto</a> &gt; <span class="el_source">UserDetailsMapper.java</span></div><h1>UserDetailsMapper.java</h1><pre class="source lang-java linenums">package com.seebie.server.mapper.entitytodto;
+
+import org.springframework.security.core.userdetails.UserDetails;
+import com.seebie.server.entity.Role;
+import com.seebie.server.entity.User;
+
+import static org.springframework.security.core.userdetails.User.builder;
+
+import java.util.Set;
+import java.util.function.Function;
+
+<span class="fc" id="L12">public class UserDetailsMapper implements Function&lt;User, UserDetails&gt; {</span>
+
+    @Override
+    public UserDetails apply(User user) {
+
+<span class="fc" id="L17">        return builder()</span>
+<span class="fc" id="L18">                .username(user.getUsername())</span>
+<span class="fc" id="L19">                .password(user.getPassword())</span>
+<span class="fc bfc" id="L20" title="All 2 branches covered.">                .disabled( ! user.isEnabled())</span>
+<span class="fc" id="L21">                .roles(toNames(user.getRoles()))</span>
+<span class="fc" id="L22">                .accountExpired(false)</span>
+<span class="fc" id="L23">                .accountLocked(false)</span>
+<span class="fc" id="L24">                .credentialsExpired(false)</span>
+<span class="fc" id="L25">                .build();</span>
+    }
+
+    private String[] toNames(Set&lt;Role&gt; roles) {
+<span class="fc" id="L29">        return roles.stream()</span>
+<span class="fc" id="L30">                .map(Role::name)</span>
+<span class="fc" id="L31">                .toArray(String[]::new);</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

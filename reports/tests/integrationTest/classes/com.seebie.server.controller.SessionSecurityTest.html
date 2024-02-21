@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - SessionSecurityTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>SessionSecurityTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.seebie.server.controller.html">com.seebie.server.controller</a> &gt; SessionSecurityTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">6</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">15.315s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">testRememberMeCookieTimeout()</td>
+<td class="success">6.327s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testSessionCookieTimeoutWithRememberMe()</td>
+<td class="success">4.366s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testSessionCookieTimeoutWithoutRememberMe()</td>
+<td class="success">4.290s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testUnauthenticatedCallFails()</td>
+<td class="success">0.106s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testUnauthenticatedLoginCreatesNoRememberMe()</td>
+<td class="success">0.123s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testUnauthenticatedLoginCreatesNoSessions()</td>
+<td class="success">0.103s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>2024-02-19T17:45:36.643-05:00  INFO 78950 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.seebie.server.controller.SessionSecurityTest]: SessionSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2024-02-19T17:45:36.645-05:00  INFO 78950 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.seebie.server.Application for test class com.seebie.server.controller.SessionSecurityTest
+2024-02-19T17:45:36.651-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:36.730-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:36.735-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:36.739-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:36.756-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,r1_0.user_id,r1_0.role_id,u1_0.username from app_user u1_0 join user_role r1_0 on u1_0.id=r1_0.user_id where u1_0.username=?
+2024-02-19T17:45:36.845-05:00  INFO 78950 --- [o-auto-1-exec-1] c.s.server.controller.UserController     : Logged in auth: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user-be3c4d9f-a3fd-4e8a-9a6f-1b359995b216, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_USER]]
+2024-02-19T17:45:36.846-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:36.849-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select r1_0.user_id,r1_0.role_id from user_role r1_0 where r1_0.user_id=?
+2024-02-19T17:45:36.852-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select s1_0.principal_name,s1_0.primary_id,s1_0.session_id from spring_session s1_0 where s1_0.principal_name=?
+2024-02-19T17:45:36.884-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:36.887-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select r1_0.user_id,r1_0.role_id from user_role r1_0 where r1_0.user_id=?
+2024-02-19T17:45:36.889-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select s1_0.principal_name,s1_0.primary_id,s1_0.session_id from spring_session s1_0 where s1_0.principal_name=?
+2024-02-19T17:45:40.960-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,r1_0.user_id,r1_0.role_id,u1_0.username from app_user u1_0 join user_role r1_0 on u1_0.id=r1_0.user_id where u1_0.username=?
+2024-02-19T17:45:40.974-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:40.977-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select r1_0.user_id,r1_0.role_id from user_role r1_0 where r1_0.user_id=?
+2024-02-19T17:45:40.984-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select s1_0.principal_name,s1_0.primary_id,s1_0.session_id from spring_session s1_0 where s1_0.principal_name=?
+2024-02-19T17:45:41.015-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:41.102-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:41.106-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:41.109-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:41.124-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,r1_0.user_id,r1_0.role_id,u1_0.username from app_user u1_0 join user_role r1_0 on u1_0.id=r1_0.user_id where u1_0.username=?
+2024-02-19T17:45:41.208-05:00  INFO 78950 --- [o-auto-1-exec-1] c.s.server.controller.UserController     : Logged in auth: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user-dec68f9f-6b17-43e5-9725-04486683f675, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_USER]]
+2024-02-19T17:45:41.209-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:41.212-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select r1_0.user_id,r1_0.role_id from user_role r1_0 where r1_0.user_id=?
+2024-02-19T17:45:41.214-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select s1_0.principal_name,s1_0.primary_id,s1_0.session_id from spring_session s1_0 where s1_0.principal_name=?
+2024-02-19T17:45:41.248-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:41.254-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select r1_0.user_id,r1_0.role_id from user_role r1_0 where r1_0.user_id=?
+2024-02-19T17:45:41.257-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select s1_0.principal_name,s1_0.primary_id,s1_0.session_id from spring_session s1_0 where s1_0.principal_name=?
+2024-02-19T17:45:45.299-05:00  INFO 78950 --- [o-auto-1-exec-1] c.s.server.security.WebSecurityConfig    : Session expired or invalid. Request cookies: SESSION=MTI3NTIyYjQtMGQxNS00ZjgzLWFlOWItNWQ3MWI4MWUxMmIy
+2024-02-19T17:45:45.305-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:45.386-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:45.391-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:45.393-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:45.411-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:45.489-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:45.495-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:45.499-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:45.515-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,r1_0.user_id,r1_0.role_id,u1_0.username from app_user u1_0 join user_role r1_0 on u1_0.id=r1_0.user_id where u1_0.username=?
+2024-02-19T17:45:45.602-05:00  INFO 78950 --- [o-auto-1-exec-1] c.s.server.controller.UserController     : Logged in auth: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user-2e526c9d-8898-47cd-a97b-9c492f0a5c84, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_USER]]
+2024-02-19T17:45:45.603-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:45.610-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select r1_0.user_id,r1_0.role_id from user_role r1_0 where r1_0.user_id=?
+2024-02-19T17:45:45.613-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select s1_0.principal_name,s1_0.primary_id,s1_0.session_id from spring_session s1_0 where s1_0.principal_name=?
+2024-02-19T17:45:45.654-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.display_name,u1_0.email,u1_0.enabled,u1_0.notifications_enabled,u1_0.password,u1_0.registration_time,u1_0.username from app_user u1_0 where u1_0.username=?
+2024-02-19T17:45:45.660-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select r1_0.user_id,r1_0.role_id from user_role r1_0 where r1_0.user_id=?
+2024-02-19T17:45:45.662-05:00 DEBUG 78950 --- [o-auto-1-exec-1] org.hibernate.SQL                        : select s1_0.principal_name,s1_0.primary_id,s1_0.session_id from spring_session s1_0 where s1_0.principal_name=?
+2024-02-19T17:45:51.719-05:00  INFO 78950 --- [o-auto-1-exec-1] c.s.server.security.WebSecurityConfig    : Session expired or invalid. Request cookies: remember-me=aGZORWVSUHVzSk1WWDVyOENLUUh5QSUzRCUzRDphSWh5MHdxQjJ4S0pLZnhLWmZlbU5BJTNEJTNE; SESSION=NmI0Y2QyZDctNjliNy00NGY0LTg5ZTktNmRiODllNzk4NjFj
+2024-02-19T17:45:51.731-05:00  INFO 78950 --- [o-auto-1-exec-1] c.s.server.security.WebSecurityConfig    : Session expired or invalid. Request cookies: SESSION=NmI0Y2QyZDctNjliNy00NGY0LTg5ZTktNmRiODllNzk4NjFj
+2024-02-19T17:45:51.741-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:51.834-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:51.839-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:51.845-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+2024-02-19T17:45:51.863-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : select u1_0.id from app_user u1_0 where u1_0.username=? fetch first ? rows only
+2024-02-19T17:45:51.940-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into app_user (display_name,email,enabled,notifications_enabled,password,registration_time,username) values (?,?,?,?,?,?,?)
+2024-02-19T17:45:51.948-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into notification (last_sent,user_id) values (?,?)
+2024-02-19T17:45:51.953-05:00 DEBUG 78950 --- [    Test worker] org.hibernate.SQL                        : insert into user_role (user_id,role_id) values (?,?)
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.4</a> at Feb 19, 2024, 5:45:59 PM</p>
+</div>
+</div>
+</body>
+</html>

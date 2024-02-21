@@ -14,7 +14,7 @@ Let the principles guide the way.
 
 # Developer Experience (DX)
 
-There are some principles of working on this project that make development really efficient and enjoyable.
+There are some principles of working that make development efficient and enjoyable.
 
 ## What is DX?
 
@@ -30,33 +30,36 @@ We need to ensure that developers are able to work with modern tools and
 technologies that allow them to do their best work. 
 Developers (the good ones, anyway) love to feel productive.
 
+Following are some specific things we can do to maintain a good developer experience.
 
 
-### Keep the build fast
+### Keep all feedback loops fast
 
-If you notice the build getting slower, take the time to investigate why and remediate it.
-Benefits of fast build times:
-- we are more likely to run it frequently and catch bugs early
-- we prevent context switching from having to wait for the build
+Feedback loops are processes in software development that give new information
+to the developer as a result of an action they took. Some loops are longer than others,
+but each one needs to be as fast as it can possibly be.
 
-
-### Keep all cycle times fast
-
-The Cycle Time is the time it takes to go from an idea to a working feature in production.
-
-Here though we are talking about developer cycles.
-The build needs to be fast, that's a given. But there are other cycles that need to be fast too.
-- To see results of a change, the front end uses hot reload 
+Some examples of shortening feedback loops include:
+- To see results of a change, the front end uses hot reload (Like Vite's HMR)
 - To see the results of making changes to a test, favor running just the one test instead of a full build
 - Favor running unit/integration tests in the IDE instead of the command line
 - Favor using incremental builds instead of full builds
 - Ensure that you can always debug front/back end in the IDE
 
 
+### Keep the build fast
+
+Obtaining build output is a feedback loop that affects every developer every day, so it deserves special attention. 
+If you notice the build getting slower, take the time to investigate why and remediate it.
+Other benefits of fast build times:
+- We are more likely to run it frequently and catch bugs early
+- We prevent context switching from having to wait for the build
+
 ### Keep tech up to date
 
-Framework and dependency upgrades have bug fixes and simplify your code. This translates to less
-time spent on bugs and more time spent on features. 
+Language, framework, and dependency upgrades have bug fixes and security fixes, and often include changes 
+that allow you to simplify your code. This translates to spending less time discovering buggy behavior
+in your technology and spending more time on features. 
 
 Upgrades to runtimes like Java and Node have performance improvements 
 that can make your builds and your code run faster.
@@ -70,37 +73,41 @@ and new features that can simplify your build and deployment process.
 - Problems require time to fix: make every effort to prevent problems in the first place.
 For example: Require branch protection rules to only allow or merge to master from PR, and disallow push to master.
 - Institutional knowledge is best stored in writing, not in people's notoriously unreliable brains.
-If you have to remember it, it's taking up space in your brain that could be used for other things.
-Write it down. A culture of writing comes from the top. Write it down.
+Write it down.
 - Eliminate compiler warnings. When warnings become noise and are ignored, they can hide real issues.
 - Eliminate TODO comments. When TODOs become noise and are ignored, they can hide real issues.
 - Eliminate flaky tests. When tests failures become noise and are ignored, they can hide real issues.
-Not to mention, they waste time and cause frustration. A flaky test is a broken test.
+Not to mention, they waste time and cause frustration to developers rerunning builds to get a green build.
+A flaky test is a broken test.
 - Take advantage of automated security scans like Dependabot. Allowing it to 
 automatically open PRs to fix security vulnerabilities is a big time saver and eliminates 
-the manual work required to keep dependencies up to date.
+the manual work required to discovery security issues and keep dependencies up to date.
 - Remove dead or unused code. There is always a temptation to keep something "just in case"
-when really the principle of YAGNI (You Ain't Gonna Need It) should be ayour guide.
+when really the principle of YAGNI (You Ain't Gonna Need It) should be your guide.
 The cognitive load of seeing the code, remembering that it's unused (or worse, wondering if it's unused)
-and deciding to move one, are all steps of friction that add up to the overall cognitive load 
+and deciding to move on, are all work that your brain has to do that adds to the overall cognitive load 
 of development on the project.
 
-- Define small pieces of work with well-defined boundaries. Use Value Analysis to determine what is valuable and
-do work in an order that builds abilities to do the next steps of work.
+- Define small pieces of work with well-defined boundaries. Use Value Analysis to determine what is valuable,
+and do work in an order that builds abilities to do the next steps of work.
 - Write the simplest possible implementation that works. Remember that quote from Mark Twain?
 "I didn't have time to write a short letter, so I wrote a long one instead."
 Complexity is the enemy of DX: Complexity is alluring and fun... 
 But it is deceptive because it feels easy enough as you think through it, but when another developer
 (or you, 6 months later) has to work with it, all of that information and context is lost.
 Write for the future reader, not for the present puzzle-solver.
-- Prioritize clarity over cleverness. Use comments to describe why, not what. Eschew cyclomatic complexity.
+- Prioritize clarity over cleverness. Use comments to describe why, not what.
+- Keep Cyclomatic Complexity low. 
+- Keep Cognitive Complexity low.
 - Maintain cohesion in your source code. Large files are a hint that the code is doing too much
-and is probably not cohesive. There is no hard and fast rule, but a reasonable target is 200-300 lines.
+and is probably not cohesive. There is no hard and fast rule, but a reasonable target is 200-300 lines per file.
 An interesting metric is a plot of line counts across your source code, for example
 `find reactjs/src -name '*.jsx' -exec wc -l {} + | awk '{print $1}' | sort -nr`
 - Use consistency of coding approaches - if you change an approach in one place, 
-change it everywhere before considering it done and moving on.
+change it everywhere before considering it done and moving on. If you only fix "the old way"
+when you come across it by chance, you end up with multiple iterations (2? 3? 4?) of approaches
+which is very confusing to newcomers and to your future self.
 - Using AI appropriately: as a better Google, as a brainstorming partner, 
-as a virtual tech lead to help you troubleshoot issues.
-- Follow cloud native guidelines, see [https://12factor.net/ ](https://12factor.net/ )
+as a virtual tech lead to help you troubleshoot issues. But don't accept its code at face value:
+you need to trust but verify.
 

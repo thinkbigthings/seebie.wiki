@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">server</a> &gt; <a href="index.source.html" class="el_package">com.seebie.server.service</a> &gt; <span class="el_source">UserService.java</span></div><h1>UserService.java</h1><pre class="source lang-java linenums">package com.seebie.server.service;
+
+import com.seebie.server.dto.PersonalInfo;
+import com.seebie.server.dto.RegistrationRequest;
+import com.seebie.server.dto.UserSummary;
+import com.seebie.server.entity.Notification;
+import com.seebie.server.entity.Role;
+import com.seebie.server.entity.User;
+import com.seebie.server.mapper.entitytodto.UserMapper;
+import com.seebie.server.repository.NotificationRepository;
+import com.seebie.server.repository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+
+
+@Service
+public class UserService {
+
+<span class="fc" id="L25">    private UserMapper toUserRecord = new UserMapper();</span>
+
+    private UserRepository userRepo;
+    private NotificationRepository notificationRepo;
+    private PasswordEncoder passwordEncoder;
+
+<span class="fc" id="L31">    public UserService(UserRepository repo, NotificationRepository notificationRepo, PasswordEncoder passwordEncoder) {</span>
+<span class="fc" id="L32">        this.userRepo = repo;</span>
+<span class="fc" id="L33">        this.notificationRepo = notificationRepo;</span>
+<span class="fc" id="L34">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L35">    }</span>
+
+    @Transactional
+    public void updatePassword(String username, String newPassword) {
+
+<span class="fc" id="L40">        userRepo.findByUsername(username)</span>
+<span class="fc" id="L41">                .ifPresentOrElse(</span>
+<span class="fc" id="L42">                    user -&gt; user.setPassword(passwordEncoder.encode(newPassword)),</span>
+<span class="nc" id="L43">                    () -&gt; { throw new EntityNotFoundException(&quot;No user found: &quot; + username); }</span>
+                );
+<span class="fc" id="L45">    }</span>
+
+    @Transactional
+    public com.seebie.server.dto.User updateUser(String username, PersonalInfo userData) {
+
+<span class="fc" id="L50">        var notification = notificationRepo.findBy(username)</span>
+<span class="pc" id="L51">                .orElseThrow(() -&gt; new EntityNotFoundException(&quot;No notification exists for &quot; + username));</span>
+
+        // If user turns notifications on, set last notification time to current time,
+        // so they are notified at the next appropriate time.
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if(userData.notificationsEnabled()) {</span>
+<span class="fc" id="L56">            notification.withLastSent(Instant.now());</span>
+        }
+
+<span class="fc" id="L59">        var user = notification.getUser();</span>
+<span class="fc" id="L60">        user.setEmail(userData.email());</span>
+<span class="fc" id="L61">        user.setDisplayName(userData.displayName());</span>
+<span class="fc" id="L62">        user.setNotificationsEnabled(userData.notificationsEnabled());</span>
+
+<span class="fc" id="L64">        return toUserRecord.apply(user);</span>
+    }
+
+    @Transactional
+    public void saveNewUser(RegistrationRequest registration) {
+
+<span class="fc" id="L70">        String username = registration.username();</span>
+
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        if(userRepo.existsByUsername(username)) {</span>
+<span class="fc" id="L73">            throw new IllegalArgumentException(&quot;Username already exists &quot; + registration.username());</span>
+        }
+
+<span class="fc" id="L76">        var unsavedUser = fromRegistration(registration);</span>
+<span class="fc" id="L77">        notificationRepo.save(new Notification(unsavedUser));</span>
+<span class="fc" id="L78">    }</span>
+
+    @Transactional(readOnly = true)
+    public Page&lt;UserSummary&gt; getUserSummaries(Pageable page) {
+
+<span class="fc" id="L83">        return userRepo.loadSummaries(page);</span>
+    }
+
+    @Transactional(readOnly = true)
+    public com.seebie.server.dto.User getUser(String username) {
+
+<span class="fc" id="L89">        return userRepo.findByUsername(username)</span>
+<span class="fc" id="L90">                .map(toUserRecord)</span>
+<span class="pc" id="L91">                .orElseThrow(() -&gt; new EntityNotFoundException(&quot;no user found for &quot; + username));</span>
+    }
+
+    @Transactional(readOnly = true)
+    public com.seebie.server.dto.User loginUser(String name) {
+
+        // The web session isn't saved until the db is flushed at the end.
+        // That's why we use withLoggedIn
+<span class="fc" id="L99">        return getUser(name).withIsLoggedIn(true);</span>
+    }
+
+    public User fromRegistration(RegistrationRequest registration) {
+
+<span class="fc" id="L104">        var user = new User(registration.username(), registration.username());</span>
+
+<span class="fc" id="L106">        user.setDisplayName(registration.username());</span>
+<span class="fc" id="L107">        user.setEmail(registration.email());</span>
+<span class="fc" id="L108">        user.setRegistrationTime(Instant.now());</span>
+<span class="fc" id="L109">        user.setEnabled(true);</span>
+<span class="fc" id="L110">        user.setPassword(passwordEncoder.encode(registration.plainTextPassword()));</span>
+<span class="fc" id="L111">        user.getRoles().add(Role.USER);</span>
+
+<span class="fc" id="L113">        return user;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

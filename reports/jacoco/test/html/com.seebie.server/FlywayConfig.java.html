@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FlywayConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">server</a> &gt; <a href="index.source.html" class="el_package">com.seebie.server</a> &gt; <span class="el_source">FlywayConfig.java</span></div><h1>FlywayConfig.java</h1><pre class="source lang-java linenums">package com.seebie.server;
+
+import org.flywaydb.core.api.configuration.FluentConfiguration;
+import org.springframework.boot.autoconfigure.flyway.FlywayConfigurationCustomizer;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.HashMap;
+
+/**
+ * Some properties are not available through spring directly,
+ * and spring can't reference any flyway.conf, so I can't bundle the config.
+ *
+ * Using a FlywayConfigurationCustomizer is the recommended approach to get full control over all flyway properties.
+ * We don't necessarily want to mix Flyway up with production code, so this is not as safe as it could be.
+ * The protection comes from flyway being enabled or disabled by profile.
+ * And by running updates and migrations through a staging process which would quickly uncover misconfigurations.
+ *
+ * Possible future improvements:
+ *  put flyway properties directly in application.properties, read them into config record, inject here, and set props
+ *  set flyway enabled programmatically based on profile, so it would require a code change to mix it up.
+ *
+ * It would be ideal to have migrations in a separate subproject.
+ * But running integration tests with the db is so compelling and the simplification of keeping things together is
+ * so powerful. We haven't figured out a way yet to put the migrations in a separate db project and still have
+ * easy integration testing with it.
+ *
+*/
+@Configuration
+<span class="fc" id="L29">public class FlywayConfig implements FlywayConfigurationCustomizer {</span>
+
+    @Override
+    public void customize(FluentConfiguration fluent) {
+
+<span class="fc" id="L34">        var flywayReplacementProps = new HashMap&lt;String,String&gt;();</span>
+
+<span class="fc" id="L36">        flywayReplacementProps.put(&quot;flyway.cleanDisabled&quot;, &quot;false&quot;);</span>
+
+        // flyway.postgresql.transactional.lock is something we need to run
+        // non-transactional migrations like CREATE INDEX CONCURRENTLY
+<span class="fc" id="L40">        flywayReplacementProps.put(&quot;flyway.postgresql.transactional.lock&quot;, &quot;false&quot;);</span>
+
+<span class="fc" id="L42">        fluent.configuration(flywayReplacementProps);</span>
+<span class="fc" id="L43">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
