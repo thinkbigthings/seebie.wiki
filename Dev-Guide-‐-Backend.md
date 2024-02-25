@@ -163,8 +163,6 @@ We can get code coverage metrics with Jacoco, and can do so for either unit test
 
     Generate coverage for all tests: `gradlew build`
 
-Then see output in build/reports/jacoco/html/index.html
-
 **Note:** the security and validation tests do run through the controllers
 so the controllers will appear as fully tested even if the only thing tested is the security and validation.
 don't forget to cover the controllers with actual unit or integration tests.
@@ -228,7 +226,7 @@ Wait for session timeout, then attempt to access secured endpoint again
 #### Test import / export
 
 Can download all of your data like so:
-`curl -kv --user myusername:password "https://localhost:9000/user/myusername/sleep/download" > seebie-data-heavyUser.csv`
+`curl -kv --user myusername:password "https://localhost:9000/user/myusername/sleep/download" > seebie-data.csv`
 
 Can upload the same data like so:
 `curl -kv --user myusername:password -F 'file=@/Users/myusername/Downloads/seebie-data-myusername.csv' https://localhost:9000/user/myusername/sleep/upload`

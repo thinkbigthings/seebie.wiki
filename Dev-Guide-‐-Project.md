@@ -54,7 +54,6 @@ which when ready is merged directly to master.
 - [x] Must be covered by automated functional tests
 - [x] Must be covered by security and validation tests, both positive and negative
 - [x] Must pass at least one manual test
-- [x] Review test coverage, coverage > 40%
 - [x] Docs (like README's) are up-to-date
 
 ### Merge
