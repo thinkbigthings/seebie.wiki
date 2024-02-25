@@ -42,27 +42,29 @@ see [developer productivity metrics at 17 companies](https://newsletter.pragmati
 Following are some specific things we can do to maintain a good developer experience.
 
 
-### Keep all feedback loops fast
+### Keep Feedback Loops Fast
 
 Feedback loops are processes in software development that give new information
 to the developer as a result of an action they took. Some loops are longer than others,
 but each one needs to be as fast as it can possibly be.
 
-Some examples of shortening feedback loops include:
+
+#### Keep the build fast
+
+Obtaining build output is a feedback loop that affects every developer every day, so it deserves special attention.
+If you notice the build getting slower, take the time to investigate why and remediate it.
+Other benefits of fast build times:
+- We are more likely to run it frequently and catch bugs early
+- We reduce context switching from having to wait for the build
+
+#### Other feedback loops
+
 - To see results of a change, the front end uses hot reload (Like Vite's HMR)
 - To see the results of making changes to a test, favor running just the one test instead of a full build
 - Favor running unit/integration tests in the IDE instead of the command line
 - Favor using incremental builds instead of full builds
 - Ensure that you can always debug frontend / backend in the IDE
 
-
-### Keep the build fast
-
-Obtaining build output is a feedback loop that affects every developer every day, so it deserves special attention. 
-If you notice the build getting slower, take the time to investigate why and remediate it.
-Other benefits of fast build times:
-- We are more likely to run it frequently and catch bugs early
-- We reduce context switching from having to wait for the build
 
 ### Keep tech up to date
 
@@ -75,36 +77,23 @@ that can make your builds and your code faster.
 
 Upgrades to build tools often have performance improvements, 
 and new features that can simplify your build and deployment process. 
-Simplification can reduce cognitive load.
+Simplification reduces cognitive load.
+
+### ... But not TOO up to date
+
+Moving to bleeding edge beta versions of your libraries and frameworks 
+can waste time tracking down bugs that will likely be resolved by the GA (General Availability) version.
+Use the latest versions of everything that you can, but stick with GA versions.
+
+Exceptions to the rule should be very clearly articulated. 
+For example if your product absolutely requires functionality from a library or framework
+that is not quite released, and you really do need to work with it to accomplish your product
+feature or bug fix.
 
 
-### Reduce cognitive load - use the best tooling you can get your hands on
+### Reduce cognitive load
 
-- Problems require time to fix: make every effort to prevent problems in the first place.
-For example: Require branch protection rules to only allow or merge to master from PR, and disallow push to master.
-- Institutional knowledge is best stored in writing, not in people's notoriously unreliable brains.
-Write it down.
-- Take advantage of automated security scans like Dependabot. Allowing it to 
-automatically open PRs to fix security vulnerabilities is a big time saver and eliminates 
-the manual work required to discovery security issues and keep dependencies up to date.
-- Using AI appropriately: as a better Google, as a brainstorming partner,
-  as a virtual tech lead to explain code and help you troubleshoot issues.
-  But don't accept its code at face value: you need to trust but verify.
-
-### Reduce cognitive load - work in small pieces
-- Small pieces of work are easier to understand and reason about, are easier to code, and are easier to test
-- Define small pieces of work with well-defined boundaries. Use Value Analysis to determine what is valuable,
-and do work in an order that builds abilities to do the next steps of work. Use the 
-story-splitting flowchart for help if you need ideas on how to split stories into smaller pieces.
-![](story-splitting.png)
-- Write the simplest possible implementation that works. Remember that quote from Mark Twain?
-"I didn't have time to write a short letter, so I wrote a long one instead."
-Complexity is the enemy of DX: Complexity is alluring and fun... 
-But it is deceptive because it feels easy enough as you think through it, but when another developer
-(or you, 6 months later) has to work with it, all of that information and context is lost and must be recreated.
-Write for the future reader, not for the present puzzle-solver.
-
-### Reduce cognitive load - eliminate noise
+#### Eliminate noise
 - Eliminate compiler warnings. When warnings become noise and are ignored, they can hide real issues.
 - Eliminate TODO comments. When TODOs become noise and are ignored, they can hide real issues.
 - Eliminate flaky tests. When tests failures become noise and are ignored, they can hide real issues.
@@ -116,10 +105,10 @@ Write for the future reader, not for the present puzzle-solver.
   and deciding to move on, are all work that your brain has to do that adds to the overall cognitive load
   of development on the project.
 
-### Reduce cognitive load - keep the code clean (keep it simple and understandable
+#### Keep the code clean (keep it simple and understandable)
 - Prioritize clarity over cleverness. Use comments to describe why, not what.
-- Keep Cyclomatic Complexity low. 
-- Keep Cognitive Complexity low.
+- Reduce Cyclomatic Complexity (the number of paths through the code)
+- Reduce Cognitive Complexity (constructs that make code difficult to follow such as nested loops)
 - Maintain cohesion in your source code. Large files are a hint that the code is doing too much
 and is probably not cohesive. There is no hard and fast rule, but a reasonable target is 200-300 lines per file.
 One interesting metric is a plot of line counts across your source code, for example
@@ -129,4 +118,45 @@ change it everywhere before considering it done and moving on. If you only fix "
 when you come across it by chance, you end up with multiple iterations (2? 3? 4?) of approaches
 which is very confusing to newcomers and to your future self.
 
+#### Work in small steps
+- Define small units of work with well-defined boundaries and clear acceptance criteria.
+  Small pieces of work are easier to understand and reason about, are easier to code, and are easier to test
+  Use the story-splitting flowchart for help if you need ideas on how to split stories into smaller pieces.
+  ![](story-splitting.png)
+- Use Value Analysis to determine what is valuable,
+  and do work in an order that builds abilities to do the next steps of work. 
+- Write the simplest possible implementation that works. Remember that quote from Mark Twain?
+  "I didn't have time to write a short letter, so I wrote a long one instead."
+  Complexity is the enemy of DX: Complexity is alluring and fun...
+  But it is deceptive because it feels easy enough as you think through it, but when another developer
+  (or you, 6 months later) has to work with it, all of that information and context is lost and must be recreated.
+  Write for the future reader, not for the present puzzle-solver.
 
+#### Protect the Process
+
+- Problems require time to fix: make every effort to prevent problems in the first place.
+  Every time a problem happens, do a Root Cause Analysis to ensure it never happens again.
+  Developers figuring out why something broke in your infrastructure or why code was
+  merged to the wrong branch introduces cognitive load and wastes time and energy that could
+  have been spent developing the product.
+- Institutional knowledge is best stored in writing, not in people's notoriously unreliable brains.
+  Write it down.
+- Regularly Promote Cross-functional Pairing Sessions: regular pairing sessions between developers and other team members 
+  (e.g., QA, UX/UI designers) will foster a deeper understanding of different aspects of the product development cycle, 
+  reducing silos and improving collaboration.
+- Feedback Culture: Always ask for constructive feedback and encourage open communication, 
+  where developers feel encouraged to share ideas and improvements not just on the codebase 
+  but on processes and tools as well.
+
+#### Use the best tooling you can get your hands on
+
+- Pay for the full commercial versions of your development tools, especially your IDE.
+  The time saved by using a better tool is worth the cost.
+- Take advantage of automated security scans like Dependabot. It automatically opens PRs
+  to fix security vulnerabilities, so all you have to do is see it in the PR list when you are checking
+  on PRs anyway, review it, and merge. It is a big time saver and eliminates the manual work required to discover
+  security issues and keep dependencies up to date.
+- Use AI appropriately. At development time you can ask it questions as if it were a "better Google",
+  brainstorm with it about your technical ideas, and ask it about bugs and errors you're seeing
+  so that it can help you troubleshoot issues.
+  But don't accept its code at face value: you need to trust but verify.
