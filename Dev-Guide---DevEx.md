@@ -67,7 +67,7 @@ Upgrades to build tools often have performance improvements,
 and new features that can simplify your build and deployment process. 
 Simplification reduces cognitive load.
 
-### ... But not TOO up to date
+#### ... But not TOO up to date
 
 Moving to bleeding edge beta versions of your libraries and frameworks 
 can waste time tracking down bugs that will likely be resolved by the GA (General Availability) version.
