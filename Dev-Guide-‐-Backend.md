@@ -46,7 +46,7 @@ use `migrate` script that runs the migration profile with gradle,
 or 
 
     cd server
-    java --enable-preview -Dspring.profiles.active=migration -jar build/libs/server-1.0-SNAPSHOT.jar
+    java --enable-preview -Dspring.profiles.active=migration -jar build/libs/server.jar
 
 
 ## Threads
