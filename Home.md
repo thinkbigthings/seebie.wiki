@@ -11,11 +11,6 @@ as well as more general guiding principles for development.
 As a side project with very little time and resources available, 
 it serves as an exercise in efficiency and how to get the most out of limited resources.
 
-This wiki is broken out into several sections:
-- [Project](Dev-Guide---Project) - General information about the project: dev process, debugging, deploying, etc.
-- [DevEx](Dev-Guide---DevEx) - Developer Experience specifics that make us more efficient
-- [Backend](Dev-Guide-‐-Backend.md) - Backend details on how to test and run the server, security, upgrades, etc.
-- [Frontend](Dev-Guide---UI) - Frontend details on themes, icons, dependency upgrades, etc.
 
 ## Guiding Principles
 
