@@ -14,8 +14,8 @@ it serves as an exercise in efficiency and how to get the most out of limited re
 This wiki is broken out into several sections:
 - [Project](Dev-Guide---Project.md) - General information about the project: dev process, debugging, deploying, etc.
 - [DevEx](Dev-Guide---DevEx.md) - Developer Experience specifics that make us more efficient
-- [Backend](Dev-Guide-‐-Backend.md) - Backend details on how to test and run the server, security, upgrades, etc.
-- [Frontend](Dev-Guide-‐-UI.md) - Frontend details on themes, icons, dependency upgrades, etc.
+- [Backend](Dev-Guide---Backend.md) - Backend details on how to test and run the server, security, upgrades, etc.
+- [Frontend](Dev-Guide---UI.md) - Frontend details on themes, icons, dependency upgrades, etc.
 
 ## Guiding Principles
 
