@@ -254,9 +254,6 @@ Git info is included under `actuator/info` and has a property to expose more det
 
 From this project, use `../gradlew dependencies`
 
-Also see [Gradle Versions Plugin](https://github.com/ben-manes/gradle-versions-plugin)
-To discover what dependencies are out of date.
-
 To upgrade versions of Java in general:
 
 - Set the server's build.gradle sourceCompatibility
