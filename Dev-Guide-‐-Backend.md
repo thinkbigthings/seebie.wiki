@@ -34,19 +34,7 @@ stop and remove all docker containers
 
 ## Migrations
 
-We use [Flyway](https://flywaydb.org) and run the migration standalone (not on default startup of the server)
-so that we have more control over the migration process.
-
-To perform a database migration, a server is run in a "migration only" mode that does the migrations and then shuts down.
-
-e.g.
-
-use `migrate` script that runs the migration profile with gradle,
-
-or 
-
-    cd server
-    java --enable-preview -Dspring.profiles.active=migration -jar build/libs/server.jar
+We use [Flyway](https://flywaydb.org) and run any new migrations automatically at startup.
 
 
 ## Threads

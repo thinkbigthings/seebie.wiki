@@ -28,6 +28,25 @@ Alternatively, from the server folder, start the server with
 To build a JAR file that can be deployed and run,
 use the command `gradlew build` from the base project folder.
 
+### Investigating the build with a gradle scan
+
+Run `gradlew --scan clean build` 
+
+You'll see output like 
+
+    Publishing build scan...
+    https://gradle.com/s/nabsmftvebtei
+
+Go to that url, enter your email, then the actual report is activated and the link is emailed to you.
+Can it be [published without email step](https://github.com/gradle/gradle/issues/17281)?  
+You can check "remember me" when entering your email, but that only lasts 90 days. 
+To streamline this as part of the regular build you would need to buy the enterprise version.
+
+The activation link redirects to the build link after activation. 
+You could always copy the activation link to the local build report, 
+and it should generally work as long as you look are activating and looking at it on a regular basis.
+
+
 ### Running from IDE
 
 Run configuration may need to be set to the appropriate version of Java.
@@ -54,18 +73,18 @@ which when ready is merged directly to master.
 - [x] Must be covered by automated functional tests
 - [x] Must be covered by security and validation tests, both positive and negative
 - [x] Must pass at least one manual test
-- [x] Docs (like README's) are up-to-date
+- [x] Docs (like README's) are updated
 
 ### Merge
 
 - [x] Create PR (master has a branch protection rule to only allow merge from PR)
-- [x] Squash merge to master 
-- [x] Delete remote and local branch
+- [x] Squash merge to master and automatically delete remote branch on Github
+- [x] Delete local branch
 
 ### Stage
 
-- [x] Master is automatically deployed to stage
-- [x] UI test on stage
+- [x] Verify latest was automatically deployed to stage
+- [x] UI test on stage as needed
 
 
 ## Deployments
