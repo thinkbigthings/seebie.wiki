@@ -36,6 +36,57 @@ stop and remove all docker containers
 
 We use [Flyway](https://flywaydb.org) and run any new migrations automatically at startup.
 
+## Parallel Testing
+
+
+### Benefits
+
+Parallel tests can greatly improve your build times, which is critical to a great developer experience.
+But besides that, it can be worthwhile for other reasons.
+When your tests run in parallel, they can expose concurrency issues in the application.
+If parallelism makes tests flaky, the flaky tests are telling you something.
+
+### JUnit Configuration
+
+Tests are configured to run in parallel by default.
+We can toggle the property `junit.jupiter.execution.parallel.enabled` in the file `junit-platform.properties`
+to turn parallel testing on and off. See also the [JUnit parallel testing docs](https://junit.org/junit5/docs/current/user-guide/index.html#writing-tests-parallel-execution)
+For more information on testing, including on the other properties.
+
+### Gradle Configuration
+
+There is also a `org.gradle.parallel` property in the file `gradle.properties`
+that configures gradle to run tasks in parallel. This is not really necessary
+for parallel testing, but it speeds up the build a bit.
+
+### TestContainers Notes
+
+Note that TestContainers says that parallel test execution is unsupported and may have unintended 
+side effects. But this project has not had any problems related to that.
+Special care is always taken to isolate data for each integration test.
+
+### Parallel testing issues
+
+There are several issues to be concerned about when running tests in parallel.
+Spring integration tests can only be [run in parallel with care and certain caveats](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/parallel-test-execution.html).
+In this project, any @WebMvcTest that uses any @MockBean should not be run in parallel.
+
+When that JUnit parallel test property is set, all tests will run in parallel by default,
+but JUnit does provide some mechanisms for more fine-grained control over 
+how tests are run. Note use of `@Isolated` and `@Execution` in this project.
+There are other mechanisms too (not used here) such as `ParallelExecutionConfigurationStrategy`
+and `@ResourceLocks`
+
+### Principles of safe parallel tests
+
+JUnit supports parallel test execution, which this project leverages with rare exceptions managed by `@Isolated` and `@Execution` annotations. 
+To ensure all tests are parallel-ready:
+- **Isolated Data**: Each test operates with its unique set of data, whether in a database or set up within the test. Immutable shared data is permitted.
+- **No Side Effects**: Tests do not alter any state that could influence the outcome of other tests. They are fully independent.
+- **Order Independence**: The execution order of tests does not impact their success or failure.
+- **Thread Safety**: Test classes are crafted with the same attention to thread safety as our application code, ensuring reliable parallel execution.
+
+Adhering to these guidelines guarantees our tests are robust, efficient, and conducive to a fast, reliable testing cycle.
 
 ## Threads
 
