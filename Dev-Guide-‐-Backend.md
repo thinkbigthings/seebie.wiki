@@ -224,19 +224,19 @@ or if the json is in a file:
 #### Test Session Security
 
 (this one should fail)
-curl -kv --user user:password "https://localhost:9000/user/admin"
+curl -kv --user test:test "https://localhost:9000/api/user/admin"
 
 (this one should pass)
-curl -kv --user admin:admin "https://localhost:9000/user/admin"
+curl -kv --user admin:admin "https://localhost:9000/api/user/admin"
 
 rm cookies.txt
-curl -kv -b cookies.txt -c cookies.txt --user admin:admin "https://localhost:9000/login"
+curl -kv -b cookies.txt -c cookies.txt --user admin:admin "https://localhost:9000/api/login"
 cat cookies.txt
-curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/user/admin"
+curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/api/user/admin"
 cat cookies.txt
-curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/logout"
+curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/api/logout"
 cat cookies.txt
-curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/user/admin"
+curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/api/user/admin"
 cat cookies.txt
 rm cookies.txt
 
@@ -249,26 +249,26 @@ Can test this from IDE, set env vars in run config
 
 The parameter to trigger the remember-me functionality is a url parameter.
 
-    curl -i -u username:password "https://example.com/login?remember-me=true"
+    curl -i -u username:password "https://example.com/api/login?remember-me=true"
 
 Functionality can be demonstrated manually with curl as in the other tests.
 For example: login with remember-me and access secured endpoint
 
-    curl -kv -b cookies.txt -c cookies.txt --user admin:admin "https://localhost:9000/login?remember-me=true"
-    curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/user/admin"
+    curl -kv -b cookies.txt -c cookies.txt --user admin:admin "https://localhost:9000/api/login?remember-me=true"
+    curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/api/user/admin"
 
 Wait for session timeout, then attempt to access secured endpoint again
 
-    curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/user/admin"
+    curl -kv -b cookies.txt -c cookies.txt "https://localhost:9000/api/user/admin"
 
 
 #### Test import / export
 
 Can download all of your data like so:
-`curl -kv --user myusername:password "https://localhost:9000/user/myusername/sleep/download" > seebie-data.csv`
+`curl -kv --user myusername:password "https://localhost:9000/api/user/myusername/sleep/download" > seebie-data.csv`
 
 Can upload the same data like so:
-`curl -kv --user myusername:password -F 'file=@/Users/myusername/Downloads/seebie-data-myusername.csv' https://localhost:9000/user/myusername/sleep/upload`
+`curl -kv --user myusername:password -F 'file=@/Users/myusername/Downloads/seebie-data-myusername.csv' https://localhost:9000/api/user/myusername/sleep/upload`
 
 
 
@@ -283,10 +283,6 @@ Static content (built JS, etc) should go into src/main/resources/static
 For detailed help see the API docs https://docs.spring.io/spring-boot/docs/current/actuator-api/htmlsingle/#overview
 
 Actuator endpoints are listed at e.g. `https://localhost:9000/actuator`
-
-Some useful endpoints are `/actuator/health`, `/actuator/flyway`, `/actuator/info`
-
-Git info is included under `actuator/info` and has a property to expose more details
 
 
 ## Update Dependencies
