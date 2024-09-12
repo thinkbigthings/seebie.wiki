@@ -292,3 +292,15 @@ To upgrade versions of Java in IntelliJ:
   and set Gradle JVM to the new version
 - You'll also need to edit the version in any Run Configurations
 - Might need to right click the project and go to module settings to set it there too?
+
+To upgrade Postgres:
+
+- Update the version of the Postgres docker image in `IntegrationTest`
+- Backup data from the Heroku instance
+- Upgrade database from command line like so `heroku pg:upgrade HEROKU_POSTGRESQL_CRIMSON --app stage`
+- Merge code changes
+
+To upgrade Heroku Stack:
+
+- Monitor dashboard settings for any available new stack.
+- Upgrade button just queues the upgrade, it requires redeployment to take effect.
