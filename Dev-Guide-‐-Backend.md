@@ -13,16 +13,8 @@ When running `gradlew bootTestRun` the docker database managed by TestContainers
 and will have been populated from the seed data and the integration tests.
 This can be useful for bringing up the application and exploring the data, e.g. for UI development.
 
-Note that TestContainers has a separate management container named `testcontainers/ryuk`
-The following commands presume that there are no other containers running, and that the only
-running containers are what are running from `gradlew bootTestRun`.
-
-Once running, connect to the db through docker directly:
-`docker exec -it $(docker ps -q -n 1) psql -U test`
-
-(run separately, the commands might look like `docker exec -it [container_name] bash`
-then : `psql -U test`)
-
+Note that this command depends on the exact image name including the version
+`docker exec -it $(docker ps -q --filter "ancestor=postgres:16.2") psql -U test`
 
 Handy Docker Commands:
 
