@@ -272,8 +272,8 @@ To upgrade versions of Java in general:
 
 - Set the server's build.gradle sourceCompatibility
 - The heroku plugin also references the Java version
-- Github Actions also references the Java version
-- Update the server README that references Java version
+- GitHub Actions also references the Java version
+- Update the README that references Java version
 
 
 To upgrade versions of Java in IntelliJ:
