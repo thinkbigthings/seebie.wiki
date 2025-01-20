@@ -33,8 +33,9 @@ Following are some specific things we can do to maintain a good developer experi
 ### Keep Feedback Loops Fast
 
 Feedback loops are processes in software development that give new information
-to the developer as a result of an action they took. Some loops are longer than others,
-but each one needs to be as fast as it can possibly be.
+to the developer as a result of an action they took. Such loops could give the answers to questions like
+"Did my change fix that bug" or "Did my change break another part of the system"
+Some loops are longer than others, but each one needs to be as fast as it can possibly be.
 
 
 #### Keep the build fast
@@ -100,7 +101,7 @@ feature or bug fix.
 - Maintain cohesion in your source code. Large files are a hint that the code is doing too much
 and is probably not cohesive. There is no hard and fast rule, but a reasonable target is 200-300 lines per file.
 One interesting metric is a plot of line counts across your source code, for example
-`find reactjs/src -name '*.jsx' -exec wc -l {} + | awk '{print $1}' | sort -nr`
+`find react/src -name '*.jsx' -exec wc -l {} + | awk '{print $1}' | sort -nr`
 - Use consistency of coding approaches - if you change an approach in one place, 
 change it everywhere before considering it done and moving on. If you only fix "the old way"
 when you come across it by chance, you end up with multiple iterations (2? 3? 4?) of approaches
@@ -115,21 +116,21 @@ which is very confusing to newcomers and to your future self.
   and do work in an order that builds abilities to do the next steps of work. 
 - Write the simplest possible implementation that works. Remember that quote from Mark Twain?
   "I didn't have time to write a short letter, so I wrote a long one instead."
-  Complexity is the enemy of DX: Complexity is alluring and fun...
+  Complexity is the enemy of good DX: Complexity is alluring and fun...
   But it is deceptive because it feels easy enough as you think through it, but when another developer
   (or you, 6 months later) has to work with it, all of that information and context is lost and must be recreated.
-  Write for the future reader, not for the present puzzle-solver.
+  Write code for the future reader, not for the present puzzle-solver.
 
 #### Protect the Process
 
 - Problems require time to fix: make every effort to prevent problems in the first place.
-  Every time a problem happens, do a Root Cause Analysis to ensure it never happens again.
+  Every time a problem happens (for various definitions of "problem"), do a Root Cause Analysis to ensure it never happens again.
   Developers figuring out why something broke in your infrastructure or why code was
   merged to the wrong branch introduces cognitive load and wastes time and energy that could
   have been spent developing the product.
 - Institutional knowledge is best stored in writing, not in people's notoriously unreliable brains.
-  Write it down.
-- Regularly Promote Cross-functional Pairing Sessions: regular pairing sessions between developers and other team members 
+  Write it down. And then talk about it: Because shared documents are not shared understanding!
+- Promote Cross-functional Pairing Sessions: pairing sessions between developers and other team members 
   (e.g., QA, UX/UI designers) will foster a deeper understanding of different aspects of the product development cycle, 
   reducing silos and improving collaboration.
 - Feedback Culture: Always ask for constructive feedback and encourage open communication, 
@@ -144,7 +145,12 @@ which is very confusing to newcomers and to your future self.
   to fix security vulnerabilities, so all you have to do is see it in the PR list when you are checking
   on PRs anyway, review it, and merge. It is a big time saver and eliminates the manual work required to discover
   security issues and keep dependencies up to date.
-- Use AI appropriately. At development time you can ask it questions as if it were a "better Google",
-  brainstorm with it about your technical ideas, and ask it about bugs and errors you're seeing
-  so that it can help you troubleshoot issues.
-  But don't accept its code at face value: you need to trust but verify.
+- Use AI appropriately. At development time you can ask it questions as if it were a "Better Google",
+  brainstorm with it about your ideas, and ask it about bugs and errors you're seeing
+  so that it can help you troubleshoot issues. 
+  The obvious caveat is: don't accept its code at face value, we need to trust but verify.
+- Another point about AI: it's not just there to write code. I've also asked it questions to clarify technical directions, e.g.  
+  "For programming I believe in simplicity as a driving force in decision-making. What do you think is simpler 
+  in terms of complexity of configuration, complexity of testing, and cognitive load on the developer? Option 1, 2, or 3?"
+  And it gives quite a nice reasoning about the options - most of which you've thought of but which can be well 
+  laid out and help to clarify your position.

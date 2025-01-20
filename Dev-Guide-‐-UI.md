@@ -82,6 +82,11 @@ IntelliJ supports debugging JS in the IDE:
 
 ## Update Dependencies
 
+See what's out of date, 
+check if we want to update any major versions:
+
+    npm outdated
+
 To upgrade NPM dependencies:
 
     npm update
@@ -94,8 +99,8 @@ To upgrade React:
 To upgrade Bootstrap:
 
 > Bootstrap and fontawesome can be served by CDN
-but this project includes them via npm.
-So they can be upgraded by the npm mechanism like other libs
+but this project includes them via npm
+so they can be upgraded by the npm mechanism like other libs
 and can be detected by security scans.
 **NOTE** If bootstrap is upgraded, react-bootstrap needs to be upgraded to a compatible version.
 
@@ -110,6 +115,6 @@ but need to update the security exceptions for Mac.
 See [how to do that here](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac)
 
 Don't forget to update 
-- The README and the Wiki with the new version numbers
-- The github actions yaml files
-- The build.gradle and the node gradle plugin
+- The README and the Wiki with the new version numbers of any major changes
+- The versions of the actions in the github actions yaml files
+- The react project's build.gradle and the node gradle plugin

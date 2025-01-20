@@ -4,7 +4,7 @@
 
 ### Web
 
-The Web project is in `reactjs`.
+The Web project is in `react`.
 From that folder we can run all `npm` commands like normal.
 
 The IDE can set up a run configuration to run npm as well.
