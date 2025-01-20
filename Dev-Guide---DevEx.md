@@ -59,7 +59,8 @@ This kind of feedback begs to be as fast as possible.
 - To see what's happening in the software under the hood, ensure that you can always debug 
   the frontend / backend in the IDE. I have worked on multiple large systems - for companies you would recognize -
   where it was impossible to run the software through the debugger to see what's happening, 
-  instead relying on logging ("the poor man's debugger") which gives us only a slow and limited view of the internals.
+  instead relying on logging (a basic and often less efficient debugging approach) 
+  which gives us only a slow and limited view of the internals.
 - Test results also deserve to be fast. To see the results of making changes to a test, 
   favor running just the one test or an [incremental build](https://blog.gradle.org/introducing-incremental-build-support) 
   instead of the full build.
@@ -111,25 +112,28 @@ feature or bug fix.
 - Reduce Cognitive Complexity (constructs that make code difficult to follow such as nested loops)
 - Maintain cohesion in your source code. Large files are a hint that the code is doing too much
   and is probably not cohesive. There is no hard and fast rule, but if I saw a file with 1000 lines I would be asking
-  myself if if could be refactored.
-  One interesting metric is a plot of line counts across your source code, for example we could grab this data and plot it
+  myself if it could be refactored.
+  If you don't have code quality tooling like SonarQube, you can get interesting ideas for starting points 
+  by calculating line counts across your source code, for example we could grab this data and plot it
   `find react/src -name '*.tsx' -exec wc -l {} + | awk '{print $1}' | sort -nr`
 - Use consistency of coding approaches - if you change an approach in one place, 
 change it everywhere before considering it done and moving on. If you only fix "the old way"
 when you come across it by chance, you end up with multiple iterations (2? 3? 4?) of approaches
 which is very confusing to newcomers and to your future self. I have seen projects where there were multiple techniques
-or libraries to accomplish the same thing, resulting in confusion (and turf wars) about which was "best."
+or libraries to accomplish the same thing, resulting in confusion / debates / disagreements about which was "best."
 
 #### Work in small steps
 - Define small units of work with well-defined boundaries and clear acceptance criteria.
   Small pieces of work are easier to understand and reason about, are easier to code, and are easier to test
   Use the story-splitting flowchart for help if you need ideas on how to split stories into smaller pieces.
   ![](story-splitting.png)
-- Use Value Analysis to determine what is valuable,
-  and do work in an order that builds abilities to do the next steps of work. 
+- Use User Story Mapping to determine what is most valuable, 
+  and do work in an order that builds up the ability to do the next steps of work. For example:
+  if you use REST endpoints and are thinking about changing some paths, consider first doing that HATEOAS upgrade
+  that keeps being deferred, because subsequent changes to urls will be easier.
 - Write the simplest possible implementation that works. Remember that quote from Mark Twain?
   "I didn't have time to write a short letter, so I wrote a long one instead."
-  Complexity is the enemy of the good enough, and it is definitely the enemy of good DEX. 
+  Complexity is the enemy of the good enough, and it is definitely the enemy of good DX. 
   Complexity is alluring and fun...
   But it is deceptive because it feels easy enough as you think through it, but when another developer
   (or you, 6 months later) has to work with it, all of that information and context is lost and must be recreated.
@@ -139,7 +143,8 @@ or libraries to accomplish the same thing, resulting in confusion (and turf wars
 
 - Problems require time to fix: make every effort to prevent problems in the first place.
   Every time a problem happens (for various definitions of "problem"), 
-  do a Root Cause Analysis to ensure it never happens again.
+  do a Root Cause Analysis (RCA) to find out why something REALLY happened and to ensure it never happens again. 
+  RCA can operate with the [Five Why's](https://en.wikipedia.org/wiki/Five_whys) technique.
   Developers figuring out for the second (or third, or fourth...) time why something broke in your infrastructure or why code was
   merged to the wrong branch introduces cognitive load and wastes time and energy that could
   have been spent developing the product.
