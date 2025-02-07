@@ -122,7 +122,15 @@ We will also need to set these as environment variables in the production enviro
 
 Since we don't need to send emails at build time, we don't need to set these as secrets in Github Actions.
 
+## AI
 
+The property `spring.ai.openai.api.key` is required to run the system in full.
+This is NOT set in `application.properties` anywhere, it is a senstive value
+which should be specified at runtime via environment variable `SPRING_AI_OPENAI_API_KEY`
+in the IDE run configuration or in the production environment.
+This property is not necessary for testing, as the `OpenAiChatModel` is
+mocked for unit and integration tests, so that property is never used in tests.
+It does need to be specified if you want to use `bootTestrun` though.
 
 ## Running
 
@@ -163,7 +171,6 @@ don't forget to cover the controllers with actual unit or integration tests.
 
 ### Manual test
 
-curl quick guide: https://gist.github.com/subfuzion/08c5d85437d5d4f00e58
 
 #### Test admin functions and listing parameters
 
